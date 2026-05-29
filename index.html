@@ -1,427 +1,1452 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
+<!-- ============================================================
+     Isac — DevOps Engineer · Portfolio
+     Seções: Intro → Nav → Hero → Marquee → About →
+             Projects → Pipeline → Alerts → Contact → Footer
+     ============================================================ -->
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Isac — DevOps Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --cream:   #F5F2EC;
-  --ink:     #0E0E0C;
-  --mid:     #6B6B65;
-  --border:  #D8D4CC;
-  --accent:  #1A6B3C;
-  --accent2: #E8F5EE;
-  --red:     #C0392B;
-  --mono:    'JetBrains Mono', monospace;
-  --sans:    'Syne', sans-serif;
-}
-html { scroll-behavior: smooth; }
-body { background: var(--cream); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
-#intro { position: fixed; inset: 0; z-index: 1000; background: var(--ink); display: flex; align-items: center; justify-content: center; transition: opacity .10s ease, visibility .10s ease; }
-#intro.gone { opacity: 0; visibility: hidden; }
-#intro-text { font-family: var(--sans); font-size: clamp(2.5rem, 8vw, 6rem); font-weight: 800; color: #fff; letter-spacing: -.03em; display: flex; align-items: center; gap: 4px; }
-#intro-cursor { display: inline-block; width: clamp(3px,1vw,6px); height: 1em; background: #4ade80; margin-left: 4px; animation: blink .9s step-end infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.noise { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-size: 200px 200px; }
-#main { opacity: 0; transition: opacity .6s ease; position: relative; z-index: 1; }
-#main.visible { opacity: 1; }
-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 3rem; border-bottom: 1px solid transparent; transition: border-color .3s, background .3s, backdrop-filter .3s; }
-nav.scrolled { border-color: var(--border); background: rgba(245,242,236,.85); backdrop-filter: blur(12px); }
-.nav-logo { font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; display: flex; align-items: center; gap: 6px; }
-.nav-logo span { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
-.nav-links { display: flex; gap: 2.5rem; }
-.nav-links a { font-size: .8rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color .2s; }
-.nav-links a:hover { color: var(--ink); }
-.nav-cta { font-size: .8rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 100px; padding: .5rem 1.4rem; text-decoration: none; transition: background .2s, color .2s; }
-.nav-cta:hover { background: var(--ink); color: var(--cream); }
-#hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 8rem 3rem 4rem; gap: 4rem; position: relative; }
-.hero-left { position: relative; }
-.hero-tag { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .72rem; font-weight: 400; color: var(--accent); border: 1px solid var(--accent); border-radius: 100px; padding: .35rem 1rem; margin-bottom: 2rem; animation: fadeUp .6s ease both; animation-delay: .1s; }
-.hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease infinite; }
-@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
-h1.hero-title { font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 800; line-height: .95; letter-spacing: -.04em; margin-bottom: 2rem; animation: fadeUp .6s ease both; animation-delay: .2s; }
-h1.hero-title .line { display: block; overflow: hidden; }
-h1.hero-title .word { display: inline-block; }
-h1.hero-title em { font-style: normal; -webkit-text-stroke: 1.5px var(--ink); color: transparent; }
-.hero-sub { font-family: var(--mono); font-size: .85rem; line-height: 1.7; color: var(--mid); max-width: 420px; margin-bottom: 2.5rem; animation: fadeUp .6s ease both; animation-delay: .3s; }
-.hero-actions { display: flex; align-items: center; gap: 1.2rem; animation: fadeUp .6s ease both; animation-delay: .4s; }
-.btn-primary { background: var(--ink); color: var(--cream); border: none; border-radius: 100px; padding: .9rem 2rem; font-family: var(--sans); font-size: .85rem; font-weight: 700; letter-spacing: .02em; text-decoration: none; display: inline-block; transition: transform .2s, box-shadow .2s; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
-.btn-secondary { font-size: .85rem; font-weight: 600; color: var(--mid); text-decoration: none; display: flex; align-items: center; gap: .4rem; transition: color .2s; }
-.btn-secondary:hover { color: var(--ink); }
-.btn-secondary::after { content: '↗'; }
-.hero-right { animation: fadeUp .6s ease both; animation-delay: .5s; }
-.terminal-card { background: #13140F; border-radius: 16px; overflow: hidden; box-shadow: 0 32px 80px rgba(0,0,0,.25), 0 0 0 1px rgba(255,255,255,.06); position: relative; }
-.terminal-bar { background: #1E1F18; padding: 1rem 1.2rem; display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid rgba(255,255,255,.05); }
-.t-dot { width: 11px; height: 11px; border-radius: 50%; }
-.t-dot:nth-child(1) { background: #FF5F57; }
-.t-dot:nth-child(2) { background: #FEBC2E; }
-.t-dot:nth-child(3) { background: #27C840; }
-.terminal-title { margin-left: auto; margin-right: auto; font-family: var(--mono); font-size: .7rem; color: #555; letter-spacing: .05em; }
-.terminal-body { padding: 1.5rem; min-height: 220px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isac — DevOps Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 
-/* ── Terminal lines ── */
-.t-line { font-family: var(--mono); font-size: .8rem; line-height: 1.9; display: flex; gap: .8rem; animation: fadeIn .3s ease both; }
-.t-prompt { color: #4ade80; flex-shrink: 0; }
-.t-cmd { color: #e2e8f0; }
+  <style>
 
-/* CORREÇÃO PRINCIPAL: classe t-output com display:block */
-.t-output {
-  color: #64748b;
-  display: block;
-  font-family: var(--mono);
-  font-size: .75rem;
-  line-height: 1.7;
-  padding-left: 1.3rem;
-  animation: fadeIn .3s ease both;
-}
-.t-output.green { color: #4ade80; }
-.t-output.blue  { color: #60a5fa; }
-.t-output.amber { color: #fbbf24; }
+    /* ── 1. Reset & Variáveis ──────────────────────────────────────────── */
 
-.t-cursor-line { display: flex; gap: .8rem; font-family: var(--mono); font-size: .8rem; }
-.t-blink { display: inline-block; width: 7px; height: .85em; background: #4ade80; animation: blink .9s step-end infinite; vertical-align: middle; }
-@keyframes fadeIn { from{opacity:0;transform:translateX(-6px)} to{opacity:1;transform:none} }
-@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.marquee-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1rem 0; overflow: hidden; position: relative; background: var(--ink); }
-.marquee-track { display: flex; gap: 3rem; animation: marquee 25s linear infinite; width: max-content; }
-.marquee-item { display: flex; align-items: center; gap: 1rem; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: #aaa; white-space: nowrap; letter-spacing: .05em; }
-.marquee-item strong { color: #fff; }
-.marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
-@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-section { padding: 7rem 3rem; position: relative; }
-.section-label { font-family: var(--mono); font-size: .7rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; color: var(--mid); display: flex; align-items: center; gap: .8rem; margin-bottom: 3rem; }
-.section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--border); }
-.section-title { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-bottom: 1.5rem; }
-#about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start; border-top: 1px solid var(--border); }
-.about-left .section-title { max-width: 380px; }
-.about-text { font-size: 1rem; line-height: 1.8; color: var(--mid); margin-bottom: 1.5rem; }
-.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 2.5rem; }
-.stat-box { padding: 1.5rem; background: #fff; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.stat-box:nth-child(2) { border-right: none; }
-.stat-box:nth-child(3) { border-bottom: none; }
-.stat-box:nth-child(4) { border-right: none; border-bottom: none; }
-.stat-num { font-size: 2.5rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-bottom: .4rem; }
-.stat-label { font-family: var(--mono); font-size: .7rem; color: var(--mid); }
-.about-right { padding-top: 4rem; }
-.skill-group { margin-bottom: 2.5rem; }
-.skill-group-title { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mid); margin-bottom: 1rem; }
-.skill-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
-.pill { font-family: var(--mono); font-size: .75rem; padding: .4rem .9rem; border-radius: 100px; border: 1px solid var(--border); background: #fff; color: var(--ink); transition: background .2s, border-color .2s, transform .15s; }
-.pill:hover { background: var(--ink); color: #fff; border-color: var(--ink); transform: translateY(-1px); }
-.pill.accent { background: var(--accent2); border-color: var(--accent); color: var(--accent); }
-#projects { border-top: 1px solid var(--border); background: var(--ink); }
-#projects .section-label { color: #666; }
-#projects .section-label::after { background: #333; }
-#projects .section-title { color: #fff; }
-.projects-grid { display: flex; flex-direction: column; gap: 1px; border: 1px solid #222; border-radius: 16px; overflow: hidden; margin-top: 3rem; }
-.project-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; align-items: center; gap: 2rem; padding: 2rem 2.5rem; background: #13140F; border-bottom: 1px solid #1E1F18; transition: background .2s; position: relative; overflow: hidden; }
-.project-row::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); transform: scaleY(0); transition: transform .3s; transform-origin: bottom; }
-.project-row:hover { background: #1A1B14; }
-.project-row:hover::before { transform: scaleY(1); }
-.project-row:last-child { border-bottom: none; }
-.proj-name { font-weight: 700; font-size: 1.05rem; color: #fff; margin-bottom: .3rem; }
-.proj-desc { font-family: var(--mono); font-size: .72rem; color: #666; line-height: 1.6; }
-.proj-tag { font-family: var(--mono); font-size: .68rem; padding: .3rem .8rem; border-radius: 100px; border: 1px solid #333; color: #888; width: fit-content; }
-.proj-tag.featured { border-color: var(--accent); color: var(--accent); background: rgba(26,107,60,.1); }
-.proj-stack { display: flex; flex-direction: column; gap: .3rem; }
-.proj-stack-item { font-family: var(--mono); font-size: .7rem; color: #555; }
-.proj-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #333; display: flex; align-items: center; justify-content: center; color: #555; font-size: 1rem; transition: background .2s, border-color .2s, color .2s, transform .2s; }
-.project-row:hover .proj-arrow { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(45deg); }
-#pipeline { border-top: 1px solid #222; background: var(--ink); padding-bottom: 8rem; }
-#pipeline .section-label { color: #666; }
-#pipeline .section-label::after { background: #333; }
-#pipeline .section-title { color: #fff; }
-.pipeline-desc { font-family: var(--mono); font-size: .85rem; color: #666; line-height: 1.7; max-width: 520px; margin-bottom: 4rem; }
-.pipeline-flow { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding-bottom: 1rem; }
-.pipe-step-card { flex: 1; min-width: 140px; border: 1px solid #222; border-right: none; padding: 1.5rem 1.2rem; background: #13140F; position: relative; transition: background .2s; }
-.pipe-step-card:first-child { border-radius: 12px 0 0 12px; }
-.pipe-step-card:last-child  { border-right: 1px solid #222; border-radius: 0 12px 12px 0; }
-.pipe-step-card:hover { background: #1A1B14; }
-.pipe-num { font-family: var(--mono); font-size: .65rem; color: #444; margin-bottom: .8rem; letter-spacing: .1em; }
-.pipe-icon { font-size: 1.3rem; margin-bottom: .8rem; }
-.pipe-title { font-size: .85rem; font-weight: 700; color: #fff; margin-bottom: .4rem; }
-.pipe-detail { font-family: var(--mono); font-size: .65rem; color: #555; line-height: 1.6; }
-.pipe-status { margin-top: 1rem; display: flex; align-items: center; gap: .4rem; font-family: var(--mono); font-size: .62rem; color: #4ade80; }
-.pipe-status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #4ade80; }
-.pipe-status.warn { color: #fbbf24; }
-.pipe-status.warn::before { background: #fbbf24; }
-#alerts { border-top: 1px solid var(--border); }
-.alerts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
-.alert-card { border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; background: #fff; transition: transform .2s, box-shadow .2s; position: relative; overflow: hidden; }
-.alert-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
-.alert-card.critical::before { background: var(--red); }
-.alert-card.warning::before  { background: #F59E0B; }
-.alert-card.info::before     { background: #3B82F6; }
-.alert-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
-.alert-severity { font-family: var(--mono); font-size: .65rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .8rem; }
-.alert-card.critical .alert-severity { color: var(--red); }
-.alert-card.warning  .alert-severity { color: #F59E0B; }
-.alert-card.info     .alert-severity { color: #3B82F6; }
-.alert-title { font-size: .9rem; font-weight: 700; margin-bottom: .4rem; }
-.alert-cond { font-family: var(--mono); font-size: .72rem; color: var(--mid); line-height: 1.6; }
-#contact { background: var(--ink); color: #fff; text-align: center; padding: 8rem 3rem; border-top: 1px solid #1a1a1a; position: relative; overflow: hidden; }
-#contact::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 120%, rgba(26,107,60,.25) 0%, transparent 60%); }
-.contact-inner { position: relative; z-index: 1; }
-.contact-label { font-family: var(--mono); font-size: .75rem; color: #555; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 2rem; }
-.contact-title { font-size: clamp(3rem, 7vw, 7rem); font-weight: 800; letter-spacing: -.04em; line-height: .9; margin-bottom: 2.5rem; }
-.contact-title em { font-style: normal; color: transparent; -webkit-text-stroke: 1px #444; }
-.contact-email { font-family: var(--mono); font-size: 1rem; color: #888; text-decoration: none; display: inline-block; border-bottom: 1px solid #333; padding-bottom: .3rem; transition: color .2s, border-color .2s; }
-.contact-email:hover { color: #fff; border-color: var(--accent); }
-.contact-links { display: flex; align-items: center; justify-content: center; gap: 2rem; margin-top: 3rem; }
-.contact-link { font-family: var(--mono); font-size: .78rem; color: #555; text-decoration: none; letter-spacing: .05em; transition: color .2s; display: flex; align-items: center; gap: .4rem; }
-.contact-link:hover { color: #fff; }
-.contact-link::after { content: '↗'; font-size: .9em; }
-.footer-bar { border-top: 1px solid #1a1a1a; padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; background: #080807; }
-.footer-copy { font-family: var(--mono); font-size: .7rem; color: #333; }
-.footer-built { font-family: var(--mono); font-size: .7rem; color: #333; }
-.footer-built span { color: var(--accent); }
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-@media(max-width: 900px) {
-  #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
-  .hero-right { display: none; }
-  #about { grid-template-columns: 1fr; gap: 3rem; }
-  .about-right { padding-top: 0; }
-  .alerts-grid { grid-template-columns: 1fr; }
-  nav { padding: 1.2rem 1.5rem; }
-  .nav-links { display: none; }
-  section { padding: 5rem 1.5rem; }
-  .project-row { grid-template-columns: 1fr auto; }
-  .proj-tag, .proj-stack { display: none; }
-  .contact-title { font-size: 3rem; }
-}
-</style>
+    :root {
+      --cream:   #F5F2EC;
+      --ink:     #0E0E0C;
+      --mid:     #6B6B65;
+      --border:  #D8D4CC;
+      --accent:  #1A6B3C;
+      --accent2: #E8F5EE;
+      --red:     #C0392B;
+      --mono:    'JetBrains Mono', monospace;
+      --sans:    'Syne', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+
+    /* ── 2. Intro Screen ───────────────────────────────────────────────── */
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity .10s ease, visibility .10s ease;
+    }
+
+    #intro.gone {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #intro-text {
+      font-family: var(--sans);
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.03em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #intro-cursor {
+      display: inline-block;
+      width: clamp(3px, 1vw, 6px);
+      height: 1em;
+      background: #4ade80;
+      margin-left: 4px;
+      animation: blink .9s step-end infinite;
+    }
+
+
+    /* ── 3. Noise overlay ──────────────────────────────────────────────── */
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+
+    /* ── 4. Layout principal ───────────────────────────────────────────── */
+
+    #main {
+      opacity: 0;
+      transition: opacity .6s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    #main.visible { opacity: 1; }
+
+
+    /* ── 5. Navegação ──────────────────────────────────────────────────── */
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 3rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s, background .3s, backdrop-filter .3s;
+    }
+
+    nav.scrolled {
+      border-color: var(--border);
+      background: rgba(245, 242, 236, .85);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-logo span {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; }
+
+    .nav-links a {
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 100px;
+      padding: .5rem 1.4rem;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+
+    /* ── 6. Hero ───────────────────────────────────────────────────────── */
+
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      gap: 4rem;
+      position: relative;
+    }
+
+    .hero-left { position: relative; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 100px;
+      padding: .35rem 1rem;
+      margin-bottom: 2rem;
+      animation: fadeUp .6s ease both .1s;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease infinite;
+    }
+
+    h1.hero-title {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800;
+      line-height: .95;
+      letter-spacing: -.04em;
+      margin-bottom: 2rem;
+      animation: fadeUp .6s ease both .2s;
+    }
+
+    h1.hero-title .line { display: block; overflow: hidden; }
+    h1.hero-title .word { display: inline-block; }
+
+    h1.hero-title em {
+      font-style: normal;
+      -webkit-text-stroke: 1.5px var(--ink);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-family: var(--mono);
+      font-size: .85rem;
+      line-height: 1.7;
+      color: var(--mid);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp .6s ease both .3s;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      animation: fadeUp .6s ease both .4s;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      border-radius: 100px;
+      padding: .9rem 2rem;
+      font-family: var(--sans);
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+    }
+
+    .btn-secondary {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--mid);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      transition: color .2s;
+    }
+
+    .btn-secondary:hover { color: var(--ink); }
+    .btn-secondary::after { content: '↗'; }
+
+    .hero-right { animation: fadeUp .6s ease both .5s; }
+
+
+    /* ── 7. Terminal card ──────────────────────────────────────────────── */
+
+    .terminal-card {
+      background: #13140F;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, .25),
+        0 0 0 1px rgba(255, 255, 255, .06);
+    }
+
+    .terminal-bar {
+      background: #1E1F18;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, .05);
+    }
+
+    .t-dot { width: 11px; height: 11px; border-radius: 50%; }
+    .t-dot:nth-child(1) { background: #FF5F57; }
+    .t-dot:nth-child(2) { background: #FEBC2E; }
+    .t-dot:nth-child(3) { background: #27C840; }
+
+    .terminal-title {
+      margin: 0 auto;
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: #555;
+      letter-spacing: .05em;
+    }
+
+    .terminal-body {
+      padding: 1.5rem;
+      min-height: 220px;
+    }
+
+    .t-line {
+      font-family: var(--mono);
+      font-size: .8rem;
+      line-height: 1.9;
+      display: flex;
+      gap: .8rem;
+      animation: fadeIn .3s ease both;
+    }
+
+    .t-prompt { color: #4ade80; flex-shrink: 0; }
+    .t-cmd    { color: #e2e8f0; }
+
+    .t-output {
+      color: #64748b;
+      display: block;
+      font-family: var(--mono);
+      font-size: .75rem;
+      line-height: 1.7;
+      padding-left: 1.3rem;
+      animation: fadeIn .3s ease both;
+    }
+
+    .t-output.green { color: #4ade80; }
+    .t-output.blue  { color: #60a5fa; }
+    .t-output.amber { color: #fbbf24; }
+
+    .t-cursor-line {
+      display: flex;
+      gap: .8rem;
+      font-family: var(--mono);
+      font-size: .8rem;
+    }
+
+    .t-blink {
+      display: inline-block;
+      width: 7px; height: .85em;
+      background: #4ade80;
+      animation: blink .9s step-end infinite;
+      vertical-align: middle;
+    }
+
+
+    /* ── 8. Marquee ────────────────────────────────────────────────────── */
+
+    .marquee-wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      width: max-content;
+      animation: marquee 25s linear infinite;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: #aaa;
+      white-space: nowrap;
+      letter-spacing: .05em;
+    }
+
+    .marquee-item strong { color: #fff; }
+
+    .marquee-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: #4ade80;
+      flex-shrink: 0;
+    }
+
+
+    /* ── 9. Seções — base ──────────────────────────────────────────────── */
+
+    section { padding: 7rem 3rem; position: relative; }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--mid);
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+
+
+    /* ── 10. About ─────────────────────────────────────────────────────── */
+
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: start;
+      border-top: 1px solid var(--border);
+    }
+
+    .about-left .section-title { max-width: 380px; }
+
+    .about-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--mid);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 2.5rem;
+    }
+
+    .stat-box {
+      padding: 1.5rem;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-box:nth-child(2) { border-right: none; }
+    .stat-box:nth-child(3) { border-bottom: none; }
+    .stat-box:nth-child(4) { border-right: none; border-bottom: none; }
+
+    .stat-num {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1;
+      margin-bottom: .4rem;
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--mid);
+    }
+
+    .about-right { padding-top: 4rem; }
+
+    .skill-group { margin-bottom: 2.5rem; }
+
+    .skill-group-title {
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 1rem;
+    }
+
+    .skill-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: .75rem;
+      padding: .4rem .9rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+
+    .pill:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .pill.accent {
+      background: var(--accent2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+
+    /* ── 11. Projects ──────────────────────────────────────────────────── */
+
+    #projects {
+      border-top: 1px solid var(--border);
+      background: var(--ink);
+    }
+
+    #projects .section-label        { color: #666; }
+    #projects .section-label::after { background: #333; }
+    #projects .section-title        { color: #fff; }
+
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      border: 1px solid #222;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 3rem;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 2.5rem;
+      background: #13140F;
+      border-bottom: 1px solid #1E1F18;
+      position: relative;
+      overflow: hidden;
+      transition: background .2s;
+    }
+
+    .project-row::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform .3s;
+    }
+
+    .project-row:hover         { background: #1A1B14; }
+    .project-row:hover::before { transform: scaleY(1); }
+    .project-row:last-child    { border-bottom: none; }
+
+    .proj-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: .3rem;
+    }
+
+    .proj-desc {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .proj-tag {
+      font-family: var(--mono);
+      font-size: .68rem;
+      padding: .3rem .8rem;
+      border-radius: 100px;
+      border: 1px solid #333;
+      color: #888;
+      width: fit-content;
+    }
+
+    .proj-tag.featured {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(26, 107, 60, .1);
+    }
+
+    .proj-stack { display: flex; flex-direction: column; gap: .3rem; }
+
+    .proj-stack-item {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: #555;
+    }
+
+    .proj-arrow {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 1rem;
+      transition: background .2s, border-color .2s, color .2s, transform .2s;
+    }
+
+    .project-row:hover .proj-arrow {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+
+    /* ── 12. Pipeline ──────────────────────────────────────────────────── */
+
+    #pipeline {
+      border-top: 1px solid #222;
+      background: var(--ink);
+      padding-bottom: 8rem;
+    }
+
+    #pipeline .section-label        { color: #666; }
+    #pipeline .section-label::after { background: #333; }
+    #pipeline .section-title        { color: #fff; }
+
+    .pipeline-desc {
+      font-family: var(--mono);
+      font-size: .85rem;
+      color: #666;
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 4rem;
+    }
+
+    .pipeline-flow {
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+    }
+
+    .pipe-step-card {
+      flex: 1;
+      min-width: 140px;
+      border: 1px solid #222;
+      border-right: none;
+      padding: 1.5rem 1.2rem;
+      background: #13140F;
+      transition: background .2s;
+    }
+
+    .pipe-step-card:first-child { border-radius: 12px 0 0 12px; }
+    .pipe-step-card:last-child  { border-right: 1px solid #222; border-radius: 0 12px 12px 0; }
+    .pipe-step-card:hover       { background: #1A1B14; }
+
+    .pipe-num {
+      font-family: var(--mono);
+      font-size: .65rem;
+      color: #444;
+      letter-spacing: .1em;
+      margin-bottom: .8rem;
+    }
+
+    .pipe-icon  { font-size: 1.3rem; margin-bottom: .8rem; }
+    .pipe-title { font-size: .85rem; font-weight: 700; color: #fff; margin-bottom: .4rem; }
+
+    .pipe-detail {
+      font-family: var(--mono);
+      font-size: .65rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .pipe-status {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-family: var(--mono);
+      font-size: .62rem;
+      color: #4ade80;
+    }
+
+    .pipe-status::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .pipe-status.warn         { color: #fbbf24; }
+    .pipe-status.warn::before { background: #fbbf24; }
+
+
+    /* ── 13. Alerts ────────────────────────────────────────────────────── */
+
+    #alerts { border-top: 1px solid var(--border); }
+
+    .alerts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .alert-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .alert-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .alert-card.critical::before { background: var(--red); }
+    .alert-card.warning::before  { background: #F59E0B; }
+    .alert-card.info::before     { background: #3B82F6; }
+
+    .alert-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .08);
+    }
+
+    .alert-severity {
+      font-family: var(--mono);
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: .8rem;
+    }
+
+    .alert-card.critical .alert-severity { color: var(--red); }
+    .alert-card.warning  .alert-severity { color: #F59E0B; }
+    .alert-card.info     .alert-severity { color: #3B82F6; }
+
+    .alert-title { font-size: .9rem; font-weight: 700; margin-bottom: .4rem; }
+
+    .alert-cond {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+
+    /* ── 14. Contact ───────────────────────────────────────────────────── */
+
+    #contact {
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      padding: 8rem 3rem;
+      border-top: 1px solid #1a1a1a;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 120%, rgba(26, 107, 60, .25) 0%, transparent 60%);
+    }
+
+    .contact-inner { position: relative; z-index: 1; }
+
+    .contact-label {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: #555;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .contact-title {
+      font-size: clamp(3rem, 7vw, 7rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: .9;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-title em {
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1px #444;
+    }
+
+    .contact-email {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: #888;
+      text-decoration: none;
+      display: inline-block;
+      border-bottom: 1px solid #333;
+      padding-bottom: .3rem;
+      transition: color .2s, border-color .2s;
+    }
+
+    .contact-email:hover {
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .contact-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .contact-link {
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: #555;
+      text-decoration: none;
+      letter-spacing: .05em;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      transition: color .2s;
+    }
+
+    .contact-link:hover  { color: #fff; }
+    .contact-link::after { content: '↗'; font-size: .9em; }
+
+
+    /* ── 15. Footer ────────────────────────────────────────────────────── */
+
+    .footer-bar {
+      border-top: 1px solid #1a1a1a;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #080807;
+    }
+
+    .footer-copy  { font-family: var(--mono); font-size: .7rem; color: #333; }
+    .footer-built { font-family: var(--mono); font-size: .7rem; color: #333; }
+    .footer-built span { color: var(--accent); }
+
+
+    /* ── 16. Scroll reveal ─────────────────────────────────────────────── */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+
+    /* ── 17. Animações ─────────────────────────────────────────────────── */
+
+    @keyframes blink   { 50% { opacity: 0; } }
+    @keyframes pulse   { 0%, 100% { opacity: 1; transform: scale(1); }  50% { opacity: .4; transform: scale(.8); } }
+    @keyframes fadeIn  { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeUp  { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+
+    /* ── 18. Responsivo ────────────────────────────────────────────────── */
+
+    @media (max-width: 900px) {
+      nav            { padding: 1.2rem 1.5rem; }
+      .nav-links     { display: none; }
+      section        { padding: 5rem 1.5rem; }
+      #hero          { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+      .hero-right    { display: none; }
+      #about         { grid-template-columns: 1fr; gap: 3rem; }
+      .about-right   { padding-top: 0; }
+      .alerts-grid   { grid-template-columns: 1fr; }
+      .project-row   { grid-template-columns: 1fr auto; }
+      .proj-tag,
+      .proj-stack    { display: none; }
+      .contact-title { font-size: 3rem; }
+    }
+
+  </style>
 </head>
+
 <body>
 
-</div>
-<div class="noise"></div>
+  <div class="noise"></div>
 
-<div id="intro">
-  <div id="intro-text"><span id="typed-name"></span><span id="intro-cursor"></span></div>
-</div>
-
-<div id="main">
-  <nav id="nav">
-    <div class="nav-logo">Isac<span></span>DevOps</div>
-    <div class="nav-links">
-      <a href="#about">Sobre</a><a href="#projects">Projetos</a><a href="#pipeline">Pipeline</a><a href="#alerts">Alertas</a>
+  <!-- ── INTRO ─────────────────────────────────────────────────────────── -->
+  <div id="intro">
+    <div id="intro-text">
+      <span id="typed-name"></span>
+      <span id="intro-cursor"></span>
     </div>
-    <a href="#contact" class="nav-cta">Contato</a>
-  </nav>
-
-  <section id="hero">
-    <div class="hero-left">
-      <div class="hero-tag">Disponível para projetos</div>
-      <h1 class="hero-title">
-        <span class="line"><span class="word">Infra que</span></span>
-        <span class="line"><span class="word"><em>escala.</em></span></span>
-        <span class="line"><span class="word">Código que</span></span>
-        <span class="line"><span class="word">resiste.</span></span>
-      </h1>
-      <p class="hero-sub">DevOps Engineer focado em automação, Kubernetes<br>e pipelines CI/CD que entregam em produção<br>sem suor e sem surpresas.</p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary">Ver projetos</a>
-        <a href="#contact" class="btn-secondary">Falar comigo</a>
-      </div>
-    </div>
-    <div class="hero-right">
-      <div class="terminal-card">
-        <div class="terminal-bar">
-          <div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div>
-          <div class="terminal-title">DevOps engineering</div>
-        </div>
-        <div class="terminal-body" id="terminal-body"></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee-wrap"><div class="marquee-track" id="marquee"></div></div>
-
-  <section id="about">
-    <div class="about-left reveal">
-      <div class="section-label">Sobre mim</div>
-      <h2 class="section-title">Do código à<br>produção, com<br>controle total.</h2>
-      <div class="about-stats">
-        <div class="stat-box"><div class="stat-num">25+</div><div class="stat-label">arquivos no projeto</div></div>
-        <div class="stat-box"><div class="stat-num">7</div><div class="stat-label">camadas DevOps</div></div>
-        <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">automatizado</div></div>
-        <div class="stat-box"><div class="stat-num">0</div><div class="stat-label">surpresas em prod</div></div>
-      </div>
-    </div>
-    <div class="about-right reveal">
-      <p class="about-text">Construo infraestruturas que se implantam sozinhas, se monitoram sozinhas e se recuperam de falhas sem intervenção.</p>
-      <p class="about-text">Minha abordagem é simples: <strong>automação real</strong>, <strong>observabilidade genuína</strong> e <strong>segurança desde o primeiro commit</strong>.</p>
-      <div class="skill-group"><div class="skill-group-title">Orquestração & Infra</div><div class="skill-pills"><span class="pill accent">Kubernetes</span><span class="pill accent">Terraform</span><span class="pill">AWS EKS</span><span class="pill">Docker</span><span class="pill">Helm</span></div></div>
-      <div class="skill-group"><div class="skill-group-title">CI/CD & Qualidade</div><div class="skill-pills"><span class="pill accent">GitHub Actions</span><span class="pill">Trivy</span><span class="pill">Jest</span><span class="pill">ESLint</span><span class="pill">TruffleHog</span></div></div>
-      <div class="skill-group"><div class="skill-group-title">Observabilidade</div><div class="skill-pills"><span class="pill accent">Prometheus</span><span class="pill accent">Grafana</span><span class="pill">Loki</span><span class="pill">Alertmanager</span><span class="pill">PromQL</span></div></div>
-      <div class="skill-group"><div class="skill-group-title">Aplicação</div><div class="skill-pills"><span class="pill">Node.js</span><span class="pill">PostgreSQL</span><span class="pill">Express</span><span class="pill">Python</span><span class="pill">Bash</span></div></div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="section-label reveal">Projetos</div>
-    <h2 class="section-title reveal">Trabalho que<br>fala por si.</h2>
-    <div class="projects-grid reveal">
-      <div class="project-row"><div><div class="proj-name">DevOps Portfolio — Task Manager API</div><div class="proj-desc">Pipeline completo do código até produção. CI/CD com scan de vulnerabilidades, Kubernetes com HPA e rollback automático.</div></div><div><span class="proj-tag featured">Destaque</span></div><div class="proj-stack"><span class="proj-stack-item">Node.js · EKS · Terraform</span><span class="proj-stack-item">Prometheus · Grafana · Loki</span></div><div class="proj-arrow">↗</div></div>
-      <div class="project-row"><div><div class="proj-name">Infra Modular AWS</div><div class="proj-desc">Módulos Terraform reutilizáveis para VPC, EKS e RDS. State remoto no S3 e lock via DynamoDB.</div></div><div><span class="proj-tag">IaC</span></div><div class="proj-stack"><span class="proj-stack-item">Terraform · AWS · S3</span><span class="proj-stack-item">DynamoDB · RDS · EKS</span></div><div class="proj-arrow">↗</div></div>
-      <div class="project-row"><div><div class="proj-name">Observabilidade Stack</div><div class="proj-desc">Prometheus + Grafana + Loki + Alertmanager. 7 alertas configurados com envio para Slack.</div></div><div><span class="proj-tag">Monitoring</span></div><div class="proj-stack"><span class="proj-stack-item">Prometheus · Grafana</span><span class="proj-stack-item">Loki · Alertmanager</span></div><div class="proj-arrow">↗</div></div>
-      <div class="project-row"><div><div class="proj-name">Security-first Pipeline</div><div class="proj-desc">TruffleHog detecta secrets no git. Trivy varre CVEs. Resultados no GitHub Security (SARIF).</div></div><div><span class="proj-tag">Security</span></div><div class="proj-stack"><span class="proj-stack-item">Trivy · TruffleHog</span><span class="proj-stack-item">GitHub Security · SARIF</span></div><div class="proj-arrow">↗</div></div>
-    </div>
-  </section>
-
-  <section id="pipeline">
-    <div class="section-label reveal">Pipeline CI/CD</div>
-    <h2 class="section-title reveal">Do push ao<br>deploy em<br>minutos.</h2>
-    <p class="pipeline-desc reveal">Cada commit dispara um pipeline com 5 gates de qualidade.<br>Nenhum código chega em produção sem passar por todos.</p>
-    <div class="pipeline-flow reveal">
-      <div class="pipe-step-card"><div class="pipe-num">01</div><div class="pipe-icon">🔍</div><div class="pipe-title">Lint & Secrets</div><div class="pipe-detail">ESLint + TruffleHog varrem código e histórico git</div><div class="pipe-status">passing</div></div>
-      <div class="pipe-step-card"><div class="pipe-num">02</div><div class="pipe-icon">🧪</div><div class="pipe-title">Tests</div><div class="pipe-detail">Jest · cobertura mínima 70% · relatório Codecov</div><div class="pipe-status">passing</div></div>
-      <div class="pipe-step-card"><div class="pipe-num">03</div><div class="pipe-icon">🐳</div><div class="pipe-title">Build & Scan</div><div class="pipe-detail">docker buildx · amd64+arm64 · Trivy bloqueia CVEs</div><div class="pipe-status">passing</div></div>
-      <div class="pipe-step-card"><div class="pipe-num">04</div><div class="pipe-icon">☁️</div><div class="pipe-title">IaC Plan</div><div class="pipe-detail">terraform validate + plan · nunca apply automático</div><div class="pipe-status warn">review</div></div>
-      <div class="pipe-step-card"><div class="pipe-num">05</div><div class="pipe-icon">🚀</div><div class="pipe-title">Deploy</div><div class="pipe-detail">kubectl rollout · smoke test · rollback em falha</div><div class="pipe-status">passing</div></div>
-    </div>
-  </section>
-
-  <section id="alerts">
-    <div class="section-label reveal">Observabilidade</div>
-    <h2 class="section-title reveal">Você sabe antes<br>que o usuário<br>perceba.</h2>
-    <div class="alerts-grid reveal">
-      <div class="alert-card critical"><div class="alert-severity">● Critical</div><div class="alert-title">HighErrorRate</div><div class="alert-cond">Taxa 5xx &gt; 5% por 2 min<br>→ Slack #alerts-critical</div></div>
-      <div class="alert-card critical"><div class="alert-severity">● Critical</div><div class="alert-title">PodCrashLooping</div><div class="alert-cond">Restarts &gt; 3 em 15 min<br>→ Slack #alerts-critical</div></div>
-      <div class="alert-card critical"><div class="alert-severity">● Critical</div><div class="alert-title">PostgreSQLDown</div><div class="alert-cond">pg_up == 0 por 1 min<br>→ Slack #alerts-critical</div></div>
-      <div class="alert-card warning"><div class="alert-severity">◐ Warning</div><div class="alert-title">HighCPUUsage</div><div class="alert-cond">CPU &gt; 80% por 5 min<br>→ Slack #alerts</div></div>
-      <div class="alert-card warning"><div class="alert-severity">◐ Warning</div><div class="alert-title">SlowResponseTime</div><div class="alert-cond">P95 &gt; 1s por 5 min<br>→ Slack #alerts</div></div>
-      <div class="alert-card warning"><div class="alert-severity">◐ Warning</div><div class="alert-title">HPAMaxedOut</div><div class="alert-cond">Réplicas = max por 15 min<br>→ Slack #alerts</div></div>
-      <div class="alert-card info"><div class="alert-severity">○ Info</div><div class="alert-title">DiskSpaceLow</div><div class="alert-cond">Disco &gt; 80% por 10 min<br>→ Slack #alerts</div></div>
-      <div class="alert-card info"><div class="alert-severity">○ Info</div><div class="alert-title">HighMemoryUsage</div><div class="alert-cond">Memória &gt; 85% por 5 min<br>→ Slack #alerts</div></div>
-      <div class="alert-card info"><div class="alert-severity">○ Info</div><div class="alert-title">ReplicaMismatch</div><div class="alert-cond">Desired ≠ Available por 10 min<br>→ Slack #alerts</div></div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="contact-inner">
-      <div class="contact-label">Construindo ideias que se transformam em resultados</div>
-      <h2 class="contact-title">Projetando<br><em>novos</em><br>horizontes</h2>
-      <a href="mailto:isac.devv@gmail.com" class="contact-email">isac.devv@gmail.com</a>
-      <div class="contact-links">
-        <a href="https://github.com/Isac-Andrade" class="contact-link">GitHub</a>
-        <a href="https://www.linkedin.com/in/isac-andrade-675a38366/" class="contact-link">LinkedIn</a>
-        <a href="#projects" class="contact-link">Projetos</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="footer-bar">
-    <div class="footer-copy">© 2026 Isac — DevOps Engineer</div>
-    <div class="footer-built">Feito com <span>automação</span> e muito terminal</div>
   </div>
-</div>
 
-<script>
-/* ── Intro typing ── */
-const fullName = 'Isac.DevOps';
-const typed = document.getElementById('typed-name');
-let i = 0;
-function typeChar(){
-  if(i < fullName.length){ typed.textContent += fullName[i++]; setTimeout(typeChar, i===1?400:110); }
-  else setTimeout(showSite, 900);
-}
-setTimeout(typeChar, 600);
-function showSite(){
-  document.getElementById('intro').classList.add('gone');
-  document.getElementById('main').classList.add('visible');
-  setTimeout(startTerminal, 400);
-}
+  <!-- ── MAIN ──────────────────────────────────────────────────────────── -->
+  <div id="main">
 
-/* ── Terminal ── */
-const lines = [
-  { prompt:'~', cmd:'cd DevOps-Isac && ls', outputs:[] },
-  { prompt:'DevOps-Isac', cmd:'', outputs:[
-    {t:'output green', v:'app/  terraform/  kubernetes/  ci-cd/  observability/  scripts/'},
-  ]},
-  { prompt:'DevOps-Isac', cmd:'./scripts/setup.sh', outputs:[] },
-  { prompt:'', cmd:'', outputs:[
-    {t:'output green', v:'[OK]  Node.js v20 ✔'},
-    {t:'output green', v:'[OK]  Docker 24.x ✔'},
-    {t:'output green', v:'[OK]  kubectl 1.28 ✔'},
-  ]},
-  { prompt:'DevOps-Isac', cmd:'npm test --coverage', outputs:[] },
-  { prompt:'', cmd:'', outputs:[
-    {t:'output', v:'Tests: 21 passed, 0 failed'},
-    {t:'output green', v:'Coverage: 86.4% ✔'},
-  ]},
-  { prompt:'Devops-Isac', cmd:'kubectl get pods -n task-app', outputs:[] },
-  { prompt:'', cmd:'', outputs:[
-    {t:'output blue', v:'task-api-6f8d9  Running  3/3  ✔'},
-    {t:'output blue', v:'task-api-7b2c1  Running  3/3  ✔'},
-    {t:'output blue', v:'task-api-9d4e3  Running  3/3  ✔'},
-  ]},
-];
-let lineIndex = 0;
-function startTerminal(){
-  const body = document.getElementById('terminal-body');
-  if(!body) return;
-  renderLine(body);
-}
-function renderLine(body){
-  if(lineIndex >= lines.length){
-    const cur = document.createElement('div');
-    cur.className = 't-cursor-line';
-    cur.innerHTML = '<span style="color:#4ade80">❯</span> <span class="t-blink"></span>';
-    body.appendChild(cur);
-    body.scrollTop = body.scrollHeight;
-    return;
-  }
-  const l = lines[lineIndex++];
-  if(l.prompt){
-    const row = document.createElement('div');
-    row.className = 't-line';
-    row.style.animationDelay = '0s';
-    row.innerHTML = '<span class="t-prompt">' + (l.prompt==='~'?'~':l.prompt.slice(-18)) + ' ❯</span><span class="t-cmd">' + l.cmd + '</span>';
-    body.appendChild(row);
-    body.scrollTop = body.scrollHeight;
-  }
-  let delay = l.prompt ? 300 : 0;
-  l.outputs.forEach((o, idx) => {
-    setTimeout(() => {
-      const div = document.createElement('div');
-      /* CORREÇÃO: 'output green' → classes 't-output' + 'green' */
-      const parts = o.t.split(' ');
-      div.classList.add('t-' + parts[0]);        /* 'output' → 't-output' */
-      if(parts[1]) div.classList.add(parts[1]);  /* 'green', 'blue', etc */
-      div.textContent = o.v;
-      body.appendChild(div);
-      body.scrollTop = body.scrollHeight;
-    }, delay + idx * 120);
-  });
-  const wait = l.prompt ? 700 : (l.outputs.length * 120 + 200);
-  setTimeout(() => renderLine(body), delay + wait);
-}
+    <!-- Navegação -->
+    <nav id="nav">
+      <div class="nav-logo">Isac<span></span>DevOps</div>
+      <div class="nav-links">
+        <a href="#about">Sobre</a>
+        <a href="#projects">Projetos</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#alerts">Alertas</a>
+      </div>
+      <a href="#contact" class="nav-cta">Contato</a>
+    </nav>
 
-/* ── Marquee ── */
-const techs = ['Kubernetes','Terraform','GitHub Actions','Prometheus','Grafana','Loki','AWS EKS','Docker','Node.js','PostgreSQL','Trivy','Alertmanager'];
-const track = document.getElementById('marquee');
-[...techs,...techs,...techs].forEach(t => {
-  track.innerHTML += '<div class="marquee-item"><div class="marquee-dot"></div><strong>' + t + '</strong></div>';
-});
+    <!-- Hero -->
+    <section id="hero">
 
-/* ── Nav scroll ── */
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+      <div class="hero-left">
+        <div class="hero-tag">Disponível para projetos</div>
+
+        <h1 class="hero-title">
+          <span class="line"><span class="word">Infra que</span></span>
+          <span class="line"><span class="word"><em>escala.</em></span></span>
+          <span class="line"><span class="word">Código que</span></span>
+          <span class="line"><span class="word">resiste.</span></span>
+        </h1>
+
+        <p class="hero-sub">
+          DevOps Engineer focado em automação, Kubernetes<br>
+          e pipelines CI/CD que entregam em produção<br>
+          sem suor e sem surpresas.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">Ver projetos</a>
+          <a href="#contact"  class="btn-secondary">Falar comigo</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="terminal-card">
+          <div class="terminal-bar">
+            <div class="t-dot"></div>
+            <div class="t-dot"></div>
+            <div class="t-dot"></div>
+            <div class="terminal-title">DevOps engineering</div>
+          </div>
+          <div class="terminal-body" id="terminal-body"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-wrap">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+
+    <!-- About -->
+    <section id="about">
+
+      <div class="about-left reveal">
+        <div class="section-label">Sobre mim</div>
+        <h2 class="section-title">Do código à<br>produção, com<br>controle total.</h2>
+
+        <div class="about-stats">
+          <div class="stat-box">
+            <div class="stat-num">25+</div>
+            <div class="stat-label">arquivos no projeto</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">7</div>
+            <div class="stat-label">camadas DevOps</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">automatizado</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">0</div>
+            <div class="stat-label">surpresas em prod</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right reveal">
+        <p class="about-text">
+          Construo infraestruturas que se implantam sozinhas, se monitoram sozinhas
+          e se recuperam de falhas sem intervenção.
+        </p>
+        <p class="about-text">
+          Minha abordagem é simples: <strong>automação real</strong>,
+          <strong>observabilidade genuína</strong> e
+          <strong>segurança desde o primeiro commit</strong>.
+        </p>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Orquestração & Infra</div>
+          <div class="skill-pills">
+            <span class="pill accent">Kubernetes</span>
+            <span class="pill accent">Terraform</span>
+            <span class="pill">AWS EKS</span>
+            <span class="pill">Docker</span>
+            <span class="pill">Helm</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">CI/CD & Qualidade</div>
+          <div class="skill-pills">
+            <span class="pill accent">GitHub Actions</span>
+            <span class="pill">Trivy</span>
+            <span class="pill">Jest</span>
+            <span class="pill">ESLint</span>
+            <span class="pill">TruffleHog</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Observabilidade</div>
+          <div class="skill-pills">
+            <span class="pill accent">Prometheus</span>
+            <span class="pill accent">Grafana</span>
+            <span class="pill">Loki</span>
+            <span class="pill">Alertmanager</span>
+            <span class="pill">PromQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Aplicação</div>
+          <div class="skill-pills">
+            <span class="pill">Node.js</span>
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">Express</span>
+            <span class="pill">Python</span>
+            <span class="pill">Bash</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-label reveal">Projetos</div>
+      <h2 class="section-title reveal">Trabalho que<br>fala por si.</h2>
+
+      <div class="projects-grid reveal">
+
+        <div class="project-row">
+          <div>
+            <div class="proj-name">DevOps Portfolio — Task Manager API</div>
+            <div class="proj-desc">Pipeline completo do código até produção. CI/CD com scan de vulnerabilidades, Kubernetes com HPA e rollback automático.</div>
+          </div>
+          <div><span class="proj-tag featured">Destaque</span></div>
+          <div class="proj-stack">
+            <span class="proj-stack-item">Node.js · EKS · Terraform</span>
+            <span class="proj-stack-item">Prometheus · Grafana · Loki</span>
+          </div>
+          <div class="proj-arrow">↗</div>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="proj-name">Infra Modular AWS</div>
+            <div class="proj-desc">Módulos Terraform reutilizáveis para VPC, EKS e RDS. State remoto no S3 e lock via DynamoDB.</div>
+          </div>
+          <div><span class="proj-tag">IaC</span></div>
+          <div class="proj-stack">
+            <span class="proj-stack-item">Terraform · AWS · S3</span>
+            <span class="proj-stack-item">DynamoDB · RDS · EKS</span>
+          </div>
+          <div class="proj-arrow">↗</div>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="proj-name">Observabilidade Stack</div>
+            <div class="proj-desc">Prometheus + Grafana + Loki + Alertmanager. 7 alertas configurados com envio para Slack.</div>
+          </div>
+          <div><span class="proj-tag">Monitoring</span></div>
+          <div class="proj-stack">
+            <span class="proj-stack-item">Prometheus · Grafana</span>
+            <span class="proj-stack-item">Loki · Alertmanager</span>
+          </div>
+          <div class="proj-arrow">↗</div>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="proj-name">Security-first Pipeline</div>
+            <div class="proj-desc">TruffleHog detecta secrets no git. Trivy varre CVEs. Resultados no GitHub Security (SARIF).</div>
+          </div>
+          <div><span class="proj-tag">Security</span></div>
+          <div class="proj-stack">
+            <span class="proj-stack-item">Trivy · TruffleHog</span>
+            <span class="proj-stack-item">GitHub Security · SARIF</span>
+          </div>
+          <div class="proj-arrow">↗</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Pipeline -->
+    <section id="pipeline">
+      <div class="section-label reveal">Pipeline CI/CD</div>
+      <h2 class="section-title reveal">Do push ao<br>deploy em<br>minutos.</h2>
+      <p class="pipeline-desc reveal">
+        Cada commit dispara um pipeline com 5 gates de qualidade.<br>
+        Nenhum código chega em produção sem passar por todos.
+      </p>
+
+      <div class="pipeline-flow reveal">
+        <div class="pipe-step-card">
+          <div class="pipe-num">01</div>
+          <div class="pipe-icon">🔍</div>
+          <div class="pipe-title">Lint & Secrets</div>
+          <div class="pipe-detail">ESLint + TruffleHog varrem código e histórico git</div>
+          <div class="pipe-status">passing</div>
+        </div>
+        <div class="pipe-step-card">
+          <div class="pipe-num">02</div>
+          <div class="pipe-icon">🧪</div>
+          <div class="pipe-title">Tests</div>
+          <div class="pipe-detail">Jest · cobertura mínima 70% · relatório Codecov</div>
+          <div class="pipe-status">passing</div>
+        </div>
+        <div class="pipe-step-card">
+          <div class="pipe-num">03</div>
+          <div class="pipe-icon">🐳</div>
+          <div class="pipe-title">Build & Scan</div>
+          <div class="pipe-detail">docker buildx · amd64+arm64 · Trivy bloqueia CVEs</div>
+          <div class="pipe-status">passing</div>
+        </div>
+        <div class="pipe-step-card">
+          <div class="pipe-num">04</div>
+          <div class="pipe-icon">☁️</div>
+          <div class="pipe-title">IaC Plan</div>
+          <div class="pipe-detail">terraform validate + plan · nunca apply automático</div>
+          <div class="pipe-status warn">review</div>
+        </div>
+        <div class="pipe-step-card">
+          <div class="pipe-num">05</div>
+          <div class="pipe-icon">🚀</div>
+          <div class="pipe-title">Deploy</div>
+          <div class="pipe-detail">kubectl rollout · smoke test · rollback em falha</div>
+          <div class="pipe-status">passing</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alerts -->
+    <section id="alerts">
+      <div class="section-label reveal">Observabilidade</div>
+      <h2 class="section-title reveal">Você sabe antes<br>que o usuário<br>perceba.</h2>
+
+      <div class="alerts-grid reveal">
+        <div class="alert-card critical">
+          <div class="alert-severity">● Critical</div>
+          <div class="alert-title">HighErrorRate</div>
+          <div class="alert-cond">Taxa 5xx &gt; 5% por 2 min<br>→ Slack #alerts-critical</div>
+        </div>
+        <div class="alert-card critical">
+          <div class="alert-severity">● Critical</div>
+          <div class="alert-title">PodCrashLooping</div>
+          <div class="alert-cond">Restarts &gt; 3 em 15 min<br>→ Slack #alerts-critical</div>
+        </div>
+        <div class="alert-card critical">
+          <div class="alert-severity">● Critical</div>
+          <div class="alert-title">PostgreSQLDown</div>
+          <div class="alert-cond">pg_up == 0 por 1 min<br>→ Slack #alerts-critical</div>
+        </div>
+        <div class="alert-card warning">
+          <div class="alert-severity">◐ Warning</div>
+          <div class="alert-title">HighCPUUsage</div>
+          <div class="alert-cond">CPU &gt; 80% por 5 min<br>→ Slack #alerts</div>
+        </div>
+        <div class="alert-card warning">
+          <div class="alert-severity">◐ Warning</div>
+          <div class="alert-title">SlowResponseTime</div>
+          <div class="alert-cond">P95 &gt; 1s por 5 min<br>→ Slack #alerts</div>
+        </div>
+        <div class="alert-card warning">
+          <div class="alert-severity">◐ Warning</div>
+          <div class="alert-title">HPAMaxedOut</div>
+          <div class="alert-cond">Réplicas = max por 15 min<br>→ Slack #alerts</div>
+        </div>
+        <div class="alert-card info">
+          <div class="alert-severity">○ Info</div>
+          <div class="alert-title">DiskSpaceLow</div>
+          <div class="alert-cond">Disco &gt; 80% por 10 min<br>→ Slack #alerts</div>
+        </div>
+        <div class="alert-card info">
+          <div class="alert-severity">○ Info</div>
+          <div class="alert-title">HighMemoryUsage</div>
+          <div class="alert-cond">Memória &gt; 85% por 5 min<br>→ Slack #alerts</div>
+        </div>
+        <div class="alert-card info">
+          <div class="alert-severity">○ Info</div>
+          <div class="alert-title">ReplicaMismatch</div>
+          <div class="alert-cond">Desired ≠ Available por 10 min<br>→ Slack #alerts</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-inner">
+        <div class="contact-label">Construindo ideias que se transformam em resultados</div>
+
+        <h2 class="contact-title">
+          Projetando<br><em>novos</em><br>horizontes?
+        </h2>
+
+        <a href="mailto:isac.devv@gmail.com" class="contact-email">isac.devv@gmail.com</a>
+
+        <div class="contact-links">
+          <a href="https://github.com/Isac-Andrade"                     class="contact-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/isac-andrade-675a38366/"  class="contact-link">LinkedIn</a>
+          <a href="#projects"                                             class="contact-link">Projetos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer-bar">
+      <div class="footer-copy">© 2026 Isac — DevOps Engineer</div>
+      <div class="footer-built">Feito com <span>automação</span> e muito terminal</div>
+    </div>
+
+  </div><!-- /#main -->
 
 
-/* ── Scroll reveal ── */
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold:.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+  <script>
+
+    /* ── Intro — efeito de digitação ───────────────────────────────────── */
+
+    const fullName = 'Isac.DevOps';
+    const typed    = document.getElementById('typed-name');
+    let charIndex  = 0;
+
+    function typeChar() {
+      if (charIndex < fullName.length) {
+        typed.textContent += fullName[charIndex++];
+        setTimeout(typeChar, charIndex === 1 ? 400 : 110);
+      } else {
+        setTimeout(showSite, 900);
+      }
+    }
+
+    function showSite() {
+      document.getElementById('intro').classList.add('gone');
+      document.getElementById('main').classList.add('visible');
+      setTimeout(startTerminal, 400);
+    }
+
+    setTimeout(typeChar, 600);
+
+
+    /* ── Terminal interativo ────────────────────────────────────────────── */
+
+    const terminalLines = [
+      {
+        prompt: '~',
+        cmd: 'cd DevOps-Isac && ls',
+        outputs: [],
+      },
+      {
+        prompt: 'DevOps-Isac',
+        cmd: '',
+        outputs: [
+          { t: 'output green', v: 'app/  terraform/  kubernetes/  ci-cd/  observability/  scripts/' },
+        ],
+      },
+      {
+        prompt: 'DevOps-Isac',
+        cmd: './scripts/setup.sh',
+        outputs: [],
+      },
+      {
+        prompt: '',
+        cmd: '',
+        outputs: [
+          { t: 'output green', v: '[OK]  Node.js v20 ✔' },
+          { t: 'output green', v: '[OK]  Docker 24.x ✔' },
+          { t: 'output green', v: '[OK]  kubectl 1.28 ✔' },
+        ],
+      },
+      {
+        prompt: 'DevOps-Isac',
+        cmd: 'npm test --coverage',
+        outputs: [],
+      },
+      {
+        prompt: '',
+        cmd: '',
+        outputs: [
+          { t: 'output',       v: 'Tests: 21 passed, 0 failed' },
+          { t: 'output green', v: 'Coverage: 86.4% ✔' },
+        ],
+      },
+      {
+        prompt: 'Devops-Isac',
+        cmd: 'kubectl get pods -n task-app',
+        outputs: [],
+      },
+      {
+        prompt: '',
+        cmd: '',
+        outputs: [
+          { t: 'output blue', v: 'task-api-6f8d9  Running  3/3  ✔' },
+          { t: 'output blue', v: 'task-api-7b2c1  Running  3/3  ✔' },
+          { t: 'output blue', v: 'task-api-9d4e3  Running  3/3  ✔' },
+        ],
+      },
+    ];
+
+    let lineIndex = 0;
+
+    function startTerminal() {
+      const body = document.getElementById('terminal-body');
+      if (body) renderLine(body);
+    }
+
+    function renderLine(body) {
+      /* Fim da sequência — cursor piscando */
+      if (lineIndex >= terminalLines.length) {
+        const cur = document.createElement('div');
+        cur.className = 't-cursor-line';
+        cur.innerHTML = '<span style="color:#4ade80">❯</span> <span class="t-blink"></span>';
+        body.appendChild(cur);
+        body.scrollTop = body.scrollHeight;
+        return;
+      }
+
+      const line  = terminalLines[lineIndex++];
+      const delay = line.prompt ? 300 : 0;
+
+      /* Prompt + comando */
+      if (line.prompt) {
+        const row = document.createElement('div');
+        row.className = 't-line';
+        row.style.animationDelay = '0s';
+        row.innerHTML =
+          '<span class="t-prompt">' +
+          (line.prompt === '~' ? '~' : line.prompt.slice(-18)) +
+          ' ❯</span><span class="t-cmd">' + line.cmd + '</span>';
+        body.appendChild(row);
+        body.scrollTop = body.scrollHeight;
+      }
+
+      /* Outputs com delay escalonado */
+      line.outputs.forEach((o, idx) => {
+        setTimeout(() => {
+          const div = document.createElement('div');
+          const [base, modifier] = o.t.split(' ');
+          div.classList.add('t-' + base);           /* 'output' → 't-output' */
+          if (modifier) div.classList.add(modifier); /* 'green', 'blue', etc  */
+          div.textContent = o.v;
+          body.appendChild(div);
+          body.scrollTop = body.scrollHeight;
+        }, delay + idx * 120);
+      });
+
+      const wait = line.prompt
+        ? 700
+        : (line.outputs.length * 120 + 200);
+
+      setTimeout(() => renderLine(body), delay + wait);
+    }
+
+
+    /* ── Marquee ────────────────────────────────────────────────────────── */
+
+    const techs = [
+      'Kubernetes', 'Terraform', 'GitHub Actions', 'Prometheus',
+      'Grafana', 'Loki', 'AWS EKS', 'Docker',
+      'Node.js', 'PostgreSQL', 'Trivy', 'Alertmanager',
+    ];
+
+    const track = document.getElementById('marquee');
+
+    [...techs, ...techs, ...techs].forEach(name => {
+      track.innerHTML +=
+        '<div class="marquee-item">' +
+        '<div class="marquee-dot"></div>' +
+        '<strong>' + name + '</strong>' +
+        '</div>';
+    });
+
+
+    /* ── Nav — efeito de scroll ─────────────────────────────────────────── */
+
+    const nav = document.getElementById('nav');
+
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+
+    /* ── Scroll reveal ──────────────────────────────────────────────────── */
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: .12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  </script>
+
 </body>
 </html>
